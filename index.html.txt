@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>💖</title>
+
+<style>
+body {
+    text-align: center;
+    background: radial-gradient(circle, #000000, #1a0000);
+    color: white;
+    font-family: Arial;
+    margin-top: 100px;
+    overflow: hidden;
+}
+
+/* العنوان */
+h1 {
+    color: red;
+    font-size: 45px;
+    text-shadow: 0 0 10px red, 0 0 20px pink;
+}
+
+/* الوردة */
+.rose {
+    font-size: 90px;
+    animation: float 2s infinite ease-in-out;
+}
+
+/* حركة الطفو */
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0); }
+}
+
+/* النص */
+h2 {
+    color: pink;
+    font-size: 30px;
+    animation: glow 2s infinite alternate;
+}
+
+/* توهج */
+@keyframes glow {
+    from { text-shadow: 0 0 10px pink; }
+    to { text-shadow: 0 0 25px red; }
+}
+
+/* قلوب متحركة */
+.heart {
+    position: absolute;
+    color: red;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-100px); opacity: 1; }
+    100% { transform: translateY(800px); opacity: 0; }
+}
+</style>
+
+</head>
+<body>
+
+<h1>إلى: بسمة ❤️</h1>
+
+<div class="rose">🌹</div>
+
+<h2>أحبك 💖</h2>
+
+<script>
+// إنشاء قلوب متساقطة
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
